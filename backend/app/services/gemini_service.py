@@ -1,16 +1,10 @@
 import os
-import google.generativeai as genai
 from dotenv import load_dotenv
+from google import genai
 
 load_dotenv()
 
-print("API KEY:", os.getenv("GEMINI_API_KEY"))
+client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
-genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
-
-model = genai.GenerativeModel("gemini-2.5-flash")
-
-
-def ask_gemini(prompt: str):
-    response = model.generate_content(prompt)
-    return response.text
+for model in client.models.list():
+    print(model.name)
